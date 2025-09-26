@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+
+<h2>Add Employee</h2>
+<form action="/employees/add" method="POST">
+  <label>Name:</label><br>
+  <input type="text" name="name" required><br>
+  <label>Email:</label><br>
+  <input type="email" name="email" required><br>
+  <label>Position:</label><br>
+  <input type="text" name="position" required><br><br>
+  <button type="submit">Add Employee</button>
+</form>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Position</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% employees.forEach(emp => { %>
+      <tr>
+        <td><%= emp.id %></td>
+        <td><%= emp.name %></td>
+        <td><%= emp.email %></td>
+        <td><%= emp.position %></td>
+        <td>
+          <a href="/employees/edit/<%= emp.id %>">Edit</a> |
+          <form action="/employees/delete/<%= emp.id %>" method="POST" style="display:inline;">
+            <button type="submit" onclick="return confirm('Delete this employee?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include('partials/footer') %>
